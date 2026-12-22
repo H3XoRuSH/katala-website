@@ -1,48 +1,23 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import ReminderDemo from './components/ReminderDemo.vue'
 import logo from '../assets/katala-icon.png'
 import homeScreenshot from '../assets/app-home.png'
 import previewScreenshot from '../assets/app-preview.png'
 
+const demoVideo = `${import.meta.env.BASE_URL}demo/katala-demo.mp4`
+const demoPoster = `${import.meta.env.BASE_URL}demo/katala-demo-poster.jpg`
+
 const sections = [
   { id: 'intro', label: 'Overview', href: '#intro' },
-  { id: 'how-it-works', label: 'How it works', href: '#how-it-works' },
+  { id: 'watch-demo', label: 'Video walkthrough', href: '#watch-demo' },
+  { id: 'how-it-works', label: 'Live demo', href: '#how-it-works' },
   { id: 'features', label: 'Features', href: '#features' },
   { id: 'privacy', label: 'Privacy', href: '#privacy' },
   { id: 'support', label: 'Support', href: '#support' },
 ]
-
-const examples = [
-  {
-    id: 'call',
-    label: 'Taglish call',
-    phrase: '“Call Mama bukas ng 9\u00A0am.”',
-    task: 'Call Mama',
-    date: 'Tomorrow, 9:00 AM',
-    extra: 'Call action',
-  },
-  {
-    id: 'report',
-    label: 'Work',
-    phrase: '“Remind me to submit my report tomorrow at 3\u00A0pm.”',
-    task: 'Submit my report',
-    date: 'Tomorrow, 3:00 PM',
-    extra: 'One-time reminder',
-  },
-  {
-    id: 'routine',
-    label: 'Daily routine',
-    phrase: '“Water the plants every day at 7\u00A0am.”',
-    task: 'Water the plants',
-    date: 'Every day, 7:00 AM',
-    extra: 'Repeating reminder',
-  },
-]
-
-const selected = ref('call')
-const example = computed(() => examples.find(item => item.id === selected.value))
 
 const activeSection = ref('intro')
 
@@ -56,23 +31,8 @@ function syncFromSnapTarget(target) {
     return
   }
 
-  if (target.id === 'how-it-works') {
-    activeSection.value = 'how-it-works'
-    return
-  }
-
-  if (target.id === 'features') {
-    activeSection.value = 'features'
-    return
-  }
-
-  if (target.id === 'privacy') {
-    activeSection.value = 'privacy'
-    return
-  }
-
-  if (target.id === 'support') {
-    activeSection.value = 'support'
+  if (sections.some(section => section.id === target.id)) {
+    activeSection.value = target.id
   }
 }
 
@@ -94,7 +54,7 @@ function jumpToSection(section) {
 
 onMounted(() => {
   const snapTargets = Array.from(
-    document.querySelectorAll('.site-header, #how-it-works, #features, #privacy, #support'),
+    document.querySelectorAll('.site-header, #watch-demo, #how-it-works, #features, #privacy, #support'),
   )
 
   const syncCurrentTarget = () => {
@@ -213,7 +173,7 @@ function resetPreview(event) {
           </h1>
           <p class="hero-lead">Say what's on your mind. Katala turns everyday words into reminders, keeps your plans close, and lets you get on with life.</p>
           <div class="hero-actions">
-            <a class="button" href="#how-it-works">See how it works</a>
+            <a class="button" href="#watch-demo">See how it works</a>
             <a class="text-link" href="privacy-policy/">Made for privacy</a>
           </div>
           <ul class="hero-points" aria-label="Katala benefits">
@@ -246,42 +206,29 @@ function resetPreview(event) {
       </section>
     </div>
 
+    <section id="watch-demo" class="section shell video-section" aria-labelledby="video-title">
+      <div class="section-copy">
+        <h2 id="video-title">Taglish feels natural.</h2>
+        <p>Watch how &ldquo;Pay bills bukas ng 9am&rdquo; becomes a reminder for tomorrow at 9:00 AM. Katala understands the task, the day, and the time.</p>
+        <a class="text-link" href="#how-it-works">Try your own reminder</a>
+      </div>
+      <figure class="video-demo">
+        <video controls playsinline preload="none" :poster="demoPoster" width="1280" height="720" aria-label="Katala: Creating a Taglish reminder">
+          <source :src="demoVideo" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+        <figcaption>12-second walkthrough &middot; Android screenshots with on-screen instructions</figcaption>
+      </figure>
+    </section>
+
     <section id="how-it-works" class="section shell demo-section" aria-labelledby="demo-title">
       <div class="section-copy">
-        <h2 id="demo-title">A thought becomes<br>a reminder.</h2>
-        <p>Tap the microphone or type the way you normally speak. Katala works out the task and time. Review the details, then save.</p>
-        <ol class="steps">
-          <li><span>1</span><div><strong>Say or type it</strong><p>Use everyday English or Taglish.</p></div></li>
-          <li><span>2</span><div><strong>Review your reminder</strong><p>Check the parsed title, date, and time.</p></div></li>
-          <li><span>3</span><div><strong>Get reminded</strong><p>Complete, snooze, or open an action from your notification.</p></div></li>
-        </ol>
+        <h2 id="demo-title">Try Katala<br>yourself.</h2>
+        <p>Type a reminder in English or Taglish. Katala works out what you need to do and when.</p>
+        <p class="demo-privacy">Try a few example phrases right in your browser. The Katala app supports more ways to express your reminders.</p>
+        <a class="text-link demo-watch-link" href="#watch-demo">Watch the 12-second walkthrough</a>
       </div>
-      <div class="demo-card">
-        <div class="demo-card-top">
-          <span class="demo-indicator">Example preview</span>
-          <span>English + Taglish</span>
-        </div>
-        <div class="demo-input">
-          <span class="mic-mark" aria-hidden="true"><span></span></span>
-          <p id="demo-phrase" :key="example.id" class="example-change">{{ example.phrase }}</p>
-        </div>
-        <p class="demo-arrow" aria-hidden="true">↓</p>
-        <div class="demo-result" aria-live="polite" aria-atomic="true">
-          <div :key="example.id" class="demo-result-content example-change">
-            <span class="demo-result-label"><span aria-hidden="true">✓</span> Ready to review</span>
-            <strong id="demo-task">{{ example.task }}</strong>
-            <p id="demo-date">{{ example.date }}</p>
-            <div id="demo-extra" class="demo-extra">{{ example.extra }}</div>
-          </div>
-        </div>
-        <div id="demo-options" class="demo-options">
-          <p>Try an example</p>
-          <div class="option-list" role="group" aria-label="Reminder examples">
-            <button v-for="item in examples" :key="item.id" type="button" :data-example="item.id" :aria-pressed="selected === item.id" @click="selected = item.id">{{ item.label }}</button>
-          </div>
-        </div>
-        <p class="demo-caption">Illustrative examples. No microphone or personal data is used here.</p>
-      </div>
+      <ReminderDemo />
     </section>
 
     <section id="features" class="section features-section" aria-labelledby="features-title">

@@ -17,6 +17,7 @@ defineProps({
       <nav aria-label="Primary navigation">
         <a :href="privacy ? '../#how-it-works' : '#how-it-works'">Demo</a>
         <a :href="privacy ? '../#features' : '#features'">Features</a>
+        <a :href="privacy ? '../#beta' : '#beta'">Beta</a>
         <a :href="privacy ? './' : 'privacy-policy/'" :aria-current="privacy ? 'page' : undefined">Privacy</a>
         <a :href="privacy ? '../#support' : '#support'">Support</a>
       </nav>

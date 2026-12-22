@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import ReminderDemo from './components/ReminderDemo.vue'
+import BetaSignup from './components/BetaSignup.vue'
 import logo from '../assets/katala-icon.png'
 import homeScreenshot from '../assets/app-home.png'
 import previewScreenshot from '../assets/app-preview.png'
@@ -16,6 +17,7 @@ const sections = [
   { id: 'how-it-works', label: 'Live demo', href: '#how-it-works' },
   { id: 'features', label: 'Features', href: '#features' },
   { id: 'privacy', label: 'Privacy', href: '#privacy' },
+  { id: 'beta', label: 'Android beta', href: '#beta' },
   { id: 'support', label: 'Support', href: '#support' },
 ]
 
@@ -91,7 +93,7 @@ function jumpToSection(section) {
 
 onMounted(() => {
   const snapTargets = Array.from(
-    document.querySelectorAll('.site-header, #watch-demo, #how-it-works, #features, #privacy, #support'),
+    document.querySelectorAll('.site-header, #watch-demo, #how-it-works, #features, #privacy, #beta, #support'),
   )
 
   const syncCurrentTarget = () => {
@@ -235,8 +237,8 @@ function resetPreview(event) {
           </h1>
           <p class="hero-lead">Say what's on your mind. Katala turns everyday words into reminders, keeps your plans close, and lets you get on with life.</p>
           <div class="hero-actions">
-            <a class="button" href="#watch-demo">See how it works</a>
-            <a class="text-link" href="privacy-policy/">Made for privacy</a>
+            <a class="button" href="#beta">Join Android beta</a>
+            <a class="text-link" href="#watch-demo">See how it works</a>
           </div>
           <ul class="hero-points" aria-label="Katala benefits">
             <li><span aria-hidden="true">✓</span> Works offline</li>
@@ -415,6 +417,20 @@ function resetPreview(event) {
       </div>
     </section>
 
+    <section id="beta" class="section shell beta-section" aria-labelledby="beta-title">
+      <div class="section-copy">
+        <span class="beta-eyebrow">Google Play Closed Beta &middot; Philippines</span>
+        <h2 id="beta-title">Try Katala before launch.</h2>
+        <p>We&rsquo;re running a 14-day closed beta on Google Play before public release. Pre-register your Android email to get early access and help shape Katala.</p>
+        <ul class="beta-points" aria-label="Beta tester details">
+          <li><span aria-hidden="true">✓</span> Free early access via Google Play</li>
+          <li><span aria-hidden="true">✓</span> Android 8.0+ (Philippines launch)</li>
+          <li><span aria-hidden="true">✓</span> One invite email — zero spam</li>
+        </ul>
+      </div>
+      <BetaSignup />
+    </section>
+
     <section id="support" class="section shell support-section" aria-labelledby="support-title">
       <div class="section-copy">
         <h2 id="support-title">Frequently asked<br>questions.</h2>
@@ -440,7 +456,7 @@ function resetPreview(event) {
         </details>
         <details>
           <summary>Where can I get Katala?</summary>
-          <p>Katala is built for Android. For release and availability information, email <a href="mailto:info-katala@bygab.dev">info-katala@bygab.dev</a>.</p>
+          <p>Katala is preparing for Google Play on Android. <a href="#beta">Pre-register for the Android beta</a> for early access, or email <a href="mailto:info-katala@bygab.dev">info-katala@bygab.dev</a>.</p>
         </details>
       </div>
     </section>

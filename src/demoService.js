@@ -1,5 +1,7 @@
-// These public identifiers point to a private, rate-limited parsing service.
-const API_URL = 'https://katala-demo-api.samontegabriel2001.workers.dev/parse'
+// These public identifiers point to a private, rate-limited Katala service.
+const API_BASE = 'https://katala-demo-api.samontegabriel2001.workers.dev'
+const PARSE_URL = `${API_BASE}/parse`
+const BETA_SIGNUP_URL = `${API_BASE}/beta-signup`
 const SITE_KEY = '0x4AAAAAAG8gykxoWBTli4Af'
 
 let turnstilePromise
@@ -36,7 +38,7 @@ function loadTurnstile() {
   return turnstilePromise
 }
 
-async function verifyVisitor(container) {
+async function verifyVisitor(container, action) {
   const turnstile = await loadTurnstile()
   let widget
   let timeout
@@ -46,7 +48,7 @@ async function verifyVisitor(container) {
       timeout = setTimeout(fail, 90000)
       widget = turnstile.render(container, {
         sitekey: SITE_KEY,
-        action: 'reminder_demo',
+        action,
         appearance: 'interaction-only',
         theme: 'auto',
         size: 'flexible',
@@ -65,8 +67,8 @@ async function verifyVisitor(container) {
 }
 
 export async function requestDemoPreview(phrase, verificationContainer) {
-  const token = await verifyVisitor(verificationContainer)
-  const response = await fetch(API_URL, {
+  const token = await verifyVisitor(verificationContainer, 'reminder_demo')
+  const response = await fetch(PARSE_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'omit',
@@ -80,6 +82,22 @@ export async function requestDemoPreview(phrase, verificationContainer) {
   const body = await response.json()
   if (!response.ok) {
     throw new Error(typeof body.error === 'string' ? body.error : 'The demo is unavailable. Please try again.')
+  }
+  return body
+}
+
+export async function requestBetaSignup(email, verificationContainer) {
+  const token = await verifyVisitor(verificationContainer, 'beta_signup')
+  const response = await fetch(BETA_SIGNUP_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'omit',
+    body: JSON.stringify({ email, token }),
+    signal: AbortSignal.timeout(15000),
+  })
+  const body = await response.json()
+  if (!response.ok) {
+    throw new Error(typeof body.error === 'string' ? body.error : 'Registration is unavailable. Please try again.')
   }
   return body
 }

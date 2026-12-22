@@ -5,28 +5,27 @@ const SITE_KEY = '0x4AAAAAAG8gykxoWBTli4Af'
 let turnstilePromise
 
 function loadTurnstile() {
-  if (window.turnstile) return Promise.resolve(window.turnstile)
+  if (typeof window.turnstile?.render === 'function') return Promise.resolve(window.turnstile)
   if (!turnstilePromise) {
     turnstilePromise = new Promise((resolve, reject) => {
       const script = document.createElement('script')
+      const ready = () => {
+        if (typeof window.turnstile?.render !== 'function') return
+        clearTimeout(timeout)
+        delete window.katalaTurnstileReady
+        resolve(window.turnstile)
+      }
       const fail = () => {
         clearTimeout(timeout)
+        delete window.katalaTurnstileReady
         script.remove()
         reject(new Error('Visitor verification could not load. Please try again.'))
       }
-      const timeout = setTimeout(fail, 15000)
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+      const timeout = setTimeout(fail, 30000)
+      window.katalaTurnstileReady = ready
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=katalaTurnstileReady'
       script.async = true
-      script.onload = () => {
-        if (!window.turnstile) {
-          fail()
-          return
-        }
-        window.turnstile.ready(() => {
-          clearTimeout(timeout)
-          resolve(window.turnstile)
-        })
-      }
+      script.onload = ready
       script.onerror = fail
       document.head.append(script)
     }).catch(error => {

@@ -4,8 +4,7 @@
   display: block;
 }
 
-.hero-line > span,
-.hero-line > em {
+.hero-line > span {
   display: block;
 }
 
@@ -32,7 +31,7 @@
 }
 
 @keyframes soft-arrival {
-  from { opacity: 0; transform: translateY(1rem); }
+  from { opacity: 0; transform: translateY(.75rem); }
   to { opacity: 1; transform: none; }
 }
 
@@ -42,41 +41,21 @@
 }
 
 @keyframes stage-arrival {
-  from { opacity: 0; transform: translateY(1.5rem) scale(.965); }
+  from { opacity: 0; transform: translateY(1.25rem) scale(.97); }
   to { opacity: 1; transform: none; }
 }
 
 @keyframes screen-arrival {
   from {
     opacity: 0;
-    transform: translateY(var(--entry-distance, 2.5rem)) rotate(var(--entry-rotation, 0deg)) scale(.94);
+    transform: translateY(var(--entry-distance, 2rem)) rotate(var(--entry-rotation, 0deg)) scale(.95);
   }
   to { opacity: 1; transform: none; }
-}
-
-@keyframes ring-arrival {
-  from { opacity: 0; scale: .78; }
-  to { opacity: 1; scale: 1; }
 }
 
 @keyframes example-arrival {
   from { opacity: .25; transform: translateY(.4rem); }
   to { opacity: 1; transform: none; }
-}
-
-@keyframes section-arrival {
-  from { opacity: .2; translate: 0 1.5rem; }
-  to { opacity: 1; translate: 0 0; }
-}
-
-@keyframes screen-drift {
-  from { translate: 0 0; }
-  to { translate: 0 var(--scroll-distance, 0px); }
-}
-
-@keyframes privacy-ring {
-  from { opacity: .4; scale: .8; }
-  to { opacity: 1; scale: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -90,27 +69,24 @@
     margin-block-end: -.095em;
   }
 
-  .hero-line > span,
-  .hero-line > em {
-    animation: headline-arrival .85s var(--motion-ease) backwards;
+  .hero-line > span {
+    animation: headline-arrival .75s var(--motion-ease) backwards;
   }
 
-  .hero-line:nth-child(1) > * { animation-delay: .08s; }
-  .hero-line:nth-child(2) > * { animation-delay: .19s; }
-  .hero-line:nth-child(3) > * { animation-delay: .3s; }
+  .hero-line:nth-child(1) > * { animation-delay: .06s; }
+  .hero-line:nth-child(2) > * { animation-delay: .16s; }
 
-  .hero-copy > .eyebrow,
   .hero-lead,
   .hero-actions,
   .hero-points,
   .hero-visual figcaption {
-    animation: soft-arrival .72s var(--motion-ease) backwards;
+    animation: soft-arrival .65s var(--motion-ease) backwards;
   }
 
-  .hero-lead { animation-delay: .36s; }
-  .hero-actions { animation-delay: .46s; }
-  .hero-points { animation-delay: .55s; }
-  .hero-visual figcaption { animation-delay: .5s; }
+  .hero-lead { animation-delay: .24s; }
+  .hero-actions { animation-delay: .32s; }
+  .hero-points { animation-delay: .4s; }
+  .hero-visual figcaption { animation-delay: .36s; }
 
   .hero-actions:focus-within {
     animation: none;
@@ -118,37 +94,28 @@
 
   .visual-inset {
     perspective: 1000px;
-    animation: stage-arrival .9s var(--motion-ease) .08s backwards;
+    animation: stage-arrival .85s var(--motion-ease) .06s backwards;
   }
-
-  .visual-inset::before,
-  .visual-inset::after {
-    animation: ring-arrival 1.2s var(--motion-ease) .15s backwards;
-  }
-
-  .visual-inset::after { animation-delay: .26s; }
 
   .screen-layer-primary {
-    --entry-distance: 2.2rem;
-    --entry-rotation: -4deg;
-    --scroll-distance: -1rem;
+    --entry-distance: 1.8rem;
+    --entry-rotation: -3deg;
   }
 
   .screen-layer-secondary {
-    --entry-distance: 3.2rem;
-    --entry-rotation: 4deg;
-    --scroll-distance: 1rem;
+    --entry-distance: 2.6rem;
+    --entry-rotation: 3deg;
   }
 
   .app-screen {
-    animation: screen-arrival 1s var(--motion-ease) .22s backwards;
+    animation: screen-arrival .9s var(--motion-ease) .18s backwards;
   }
 
-  .screenshot-secondary { animation-delay: .38s; }
+  .screenshot-secondary { animation-delay: .32s; }
 
   .example-change,
   .faq details[open] > p {
-    animation: example-arrival .35s var(--motion-ease) backwards;
+    animation: example-arrival .3s var(--motion-ease) backwards;
   }
 
   .option-list button {
@@ -158,48 +125,6 @@
   .option-list button:active,
   .button:active {
     transform: scale(.97);
-  }
-
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .visual-inset {
-      view-timeline: --preview-stage block;
-    }
-
-    .screen-layer {
-      animation: screen-drift auto linear both;
-      animation-timeline: --preview-stage;
-      animation-range: exit 0% exit 100%;
-    }
-
-    .motion-reveal {
-      animation: section-arrival auto linear both;
-      animation-timeline: view(block);
-      animation-range: entry 0% entry 72%;
-    }
-
-    .feature-card:nth-child(2) { animation-range: entry 8% entry 84%; }
-    .feature-card:nth-child(3) { animation-range: entry 14% entry 92%; }
-    .feature-card:nth-child(5) { animation-range: entry 8% entry 84%; }
-
-    /* Keyboard navigation and direct links expose the final state immediately. */
-    .motion-reveal:focus-within,
-    .motion-reveal:target {
-      animation: none;
-      opacity: 1;
-      translate: none;
-    }
-
-    .privacy-art {
-      view-timeline: --privacy-emblem block;
-    }
-
-    .privacy-orbit {
-      animation: privacy-ring auto linear both;
-      animation-timeline: --privacy-emblem;
-      animation-range: entry 0% entry 100%;
-    }
-
-    .orbit-inner { animation-range: entry 12% entry 90%; }
   }
 }
 
@@ -212,29 +137,9 @@
   .screenshot-secondary {
     transform: rotateX(calc(var(--preview-tilt-x, 0deg) * -.6)) rotateY(calc(var(--preview-tilt-y, 0deg) * -.6));
   }
-
-  .feature-card {
-    transition: border-color .22s ease, transform .35s var(--motion-ease);
-  }
-
-  .feature-card:hover {
-    border-color: #91b9b8;
-    transform: translateY(-.3rem);
-  }
-
-  .button > span,
-  .text-link > span {
-    transition: transform .24s var(--motion-ease);
-  }
-
-  .button:hover > span,
-  .text-link:hover > span {
-    transform: translate(2px, -2px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button:hover,
   .button:active,
   .option-list button:active {
     transform: none;

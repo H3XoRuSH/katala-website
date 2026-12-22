@@ -9,7 +9,7 @@ export default defineConfig({
     rolldownOptions: {
       input: {
         home: fileURLToPath(new URL('./index.html', import.meta.url)),
-        privacy: fileURLToPath(new URL('./privacy-policy.html', import.meta.url)),
+        privacy: fileURLToPath(new URL('./privacy-policy/index.html', import.meta.url)),
       },
     },
   },

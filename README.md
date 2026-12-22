@@ -29,14 +29,14 @@ The build outputs both pages and optimized assets in `dist/`.
 1. Create a public repository named `katala-website` and push the website project to its main branch.
 2. In Settings → Pages, select GitHub Actions as the source.
 3. The included workflow builds and deploys the site when changes are pushed to main.
-4. Verify the landing page and `privacy-policy.html` over HTTPS while signed out.
+4. Verify the landing page and `/privacy-policy` over HTTPS while signed out.
 5. Update the privacy policy link in the Katala app and Google Play Console before changing the visibility of the app repository.
 
 ## Key files
 
 - `src/App.vue` — Product landing page, features, and interactive example.
 - `src/components/` — Shared header, footer, and ByGab backlink.
-- `privacy-policy.html` — Public privacy policy.
+- `privacy-policy/index.html` — Public privacy policy served at `/privacy-policy`.
 - `styles.css` — Shared responsive styles.
 - `assets/` — Katala icon and actual Android app screenshots.
 

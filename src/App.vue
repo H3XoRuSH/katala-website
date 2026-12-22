@@ -8,32 +8,32 @@ import previewScreenshot from '../assets/app-preview.png'
 
 const examples = [
   {
-    id: 'report',
-    label: 'Work',
-    phrase: '“Remind me to submit my report tomorrow at 3 pm.”',
-    task: 'Submit my report',
-    date: 'Tomorrow · 3:00 PM',
-    extra: 'One-time reminder',
-  },
-  {
     id: 'call',
     label: 'Taglish call',
-    phrase: '“Call Mama bukas ng 9am.”',
+    phrase: '“Call Mama bukas ng 9\u00A0am.”',
     task: 'Call Mama',
-    date: 'Tomorrow · 9:00 AM',
+    date: 'Tomorrow, 9:00 AM',
     extra: 'Call action',
+  },
+  {
+    id: 'report',
+    label: 'Work',
+    phrase: '“Remind me to submit my report tomorrow at 3\u00A0pm.”',
+    task: 'Submit my report',
+    date: 'Tomorrow, 3:00 PM',
+    extra: 'One-time reminder',
   },
   {
     id: 'routine',
     label: 'Daily routine',
-    phrase: '“Water the plants every day at 7 am.”',
+    phrase: '“Water the plants every day at 7\u00A0am.”',
     task: 'Water the plants',
-    date: 'Every day · 7:00 AM',
+    date: 'Every day, 7:00 AM',
     extra: 'Repeating reminder',
   },
 ]
 
-const selected = ref('report')
+const selected = ref('call')
 const example = computed(() => examples.find(item => item.id === selected.value))
 
 function tiltPreview(event) {
@@ -59,16 +59,14 @@ function resetPreview(event) {
   <main id="main">
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> Your everyday reminder companion</p>
         <h1 id="hero-title" aria-label="Say it. Set it. Remember it.">
-          <span class="hero-line"><span>Say it.</span></span>
-          <span class="hero-line"><span>Set it.</span></span>
-          <span class="hero-line"><em>Remember it.</em></span>
+          <span class="hero-line"><span>Say it. Set it.</span></span>
+          <span class="hero-line"><span>Remember it.</span></span>
         </h1>
         <p class="hero-lead">Say what's on your mind. Katala turns everyday words into reminders, keeps your plans close, and lets you get on with life.</p>
         <div class="hero-actions">
-          <a class="button" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="privacy-policy.html">Made for privacy <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#how-it-works">See how it works</a>
+          <a class="text-link" href="privacy-policy/">Made for privacy</a>
         </div>
         <ul class="hero-points" aria-label="Katala benefits">
           <li><span aria-hidden="true">✓</span> Works offline</li>
@@ -100,8 +98,7 @@ function resetPreview(event) {
     </section>
 
     <section id="how-it-works" class="section shell demo-section" aria-labelledby="demo-title">
-      <div class="section-copy motion-reveal">
-        <p class="eyebrow">How it works</p>
+      <div class="section-copy">
         <h2 id="demo-title">A thought becomes<br>a reminder.</h2>
         <p>Tap the microphone or type the way you normally speak. Katala works out the task and time. Review the details, then save.</p>
         <ol class="steps">
@@ -110,9 +107,9 @@ function resetPreview(event) {
           <li><span>3</span><div><strong>Get reminded</strong><p>Complete, snooze, or open an action from your notification.</p></div></li>
         </ol>
       </div>
-      <div class="demo-card motion-reveal">
+      <div class="demo-card">
         <div class="demo-card-top">
-          <span class="demo-indicator"><span class="status-dot"></span> Example preview</span>
+          <span class="demo-indicator">Example preview</span>
           <span>English + Taglish</span>
         </div>
         <div class="demo-input">
@@ -130,7 +127,7 @@ function resetPreview(event) {
         </div>
         <div id="demo-options" class="demo-options">
           <p>Try an example</p>
-          <div class="option-list" aria-label="Reminder examples">
+          <div class="option-list" role="group" aria-label="Reminder examples">
             <button v-for="item in examples" :key="item.id" type="button" :data-example="item.id" :aria-pressed="selected === item.id" @click="selected = item.id">{{ item.label }}</button>
           </div>
         </div>
@@ -140,35 +137,29 @@ function resetPreview(event) {
 
     <section id="features" class="section features-section" aria-labelledby="features-title">
       <div class="shell">
-        <div class="section-intro motion-reveal">
-          <p class="eyebrow">The essentials, done thoughtfully</p>
+        <div class="section-intro">
           <h2 id="features-title">Built for real life.</h2>
           <p>From a quick errand to the important things you can't afford to forget.</p>
         </div>
         <div class="feature-grid">
-          <article class="motion-reveal feature-card feature-large">
-            <span class="feature-symbol" aria-hidden="true">“</span>
+          <article class="feature-card feature-large">
             <h3>Speak naturally.</h3>
             <p>“Pay the bills sa Friday” feels as natural as “Remind me tomorrow.” Katala understands common English and Taglish time expressions.</p>
             <div class="phrase-strip"><span lang="fil">“Bukas ng 9am”</span><span>“In 20 minutes”</span><span lang="fil">“Sa Lunes”</span></div>
           </article>
-          <article class="motion-reveal feature-card">
-            <span class="feature-symbol" aria-hidden="true">↻</span>
+          <article class="feature-card">
             <h3>Keep your routines.</h3>
             <p>Set recurring reminders for daily habits, weekly tasks, monthly bills, and more.</p>
           </article>
-          <article class="motion-reveal feature-card">
-            <span class="feature-symbol" aria-hidden="true">◷</span>
+          <article class="feature-card">
             <h3>A little extra nudge.</h3>
             <p>Configure follow-up alerts when a single notification isn't enough.</p>
           </article>
-          <article class="motion-reveal feature-card">
-            <span class="feature-symbol" aria-hidden="true">↗</span>
+          <article class="feature-card">
             <h3>Act right away.</h3>
             <p>Open a call, message, or link from a reminder when it's time to do something.</p>
           </article>
-          <article class="motion-reveal feature-card">
-            <span class="feature-symbol" aria-hidden="true">▦</span>
+          <article class="feature-card">
             <h3>See what's ahead.</h3>
             <p>Keep track of today, upcoming tasks, and completed reminders. Get warned about nearby schedule conflicts.</p>
           </article>
@@ -177,28 +168,26 @@ function resetPreview(event) {
     </section>
 
     <section class="section shell privacy-section" aria-labelledby="privacy-title">
-      <div class="privacy-panel motion-reveal">
+      <div class="privacy-panel">
         <div class="privacy-art" aria-hidden="true">
           <div class="privacy-orbit orbit-outer"></div><div class="privacy-orbit orbit-inner"></div>
           <img :src="logo" width="160" height="160" alt="" loading="lazy">
         </div>
         <div class="privacy-copy">
-          <p class="eyebrow">Privacy, built in</p>
           <h2 id="privacy-title">Your plans are yours.</h2>
           <p>Katala stores your reminders on your device. Speech recognition, when supported, and reminder parsing happen locally. No sign-up, cloud backend, advertising, or analytics.</p>
-          <a class="button button-light" href="privacy-policy.html">Read our privacy policy <span aria-hidden="true">↗</span></a>
+          <a class="button button-light" href="privacy-policy/">Read our privacy policy</a>
         </div>
       </div>
     </section>
 
     <section id="support" class="section shell support-section" aria-labelledby="support-title">
-      <div class="section-copy motion-reveal">
-        <p class="eyebrow">Good to know</p>
+      <div class="section-copy">
         <h2 id="support-title">Frequently asked<br>questions.</h2>
         <p>Need a hand with Katala? Reach out and we'll help.</p>
-        <a class="text-link" href="mailto:info-katala@bygab.dev">info-katala@bygab.dev <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="mailto:info-katala@bygab.dev">info-katala@bygab.dev</a>
       </div>
-      <div class="faq motion-reveal">
+      <div class="faq">
         <details>
           <summary>Does Katala need an internet connection?</summary>
           <p>Core reminder features work offline. On Android 12 and newer, voice input requires a supported on-device speech recognizer and installed speech resources. You can always type your reminders.</p>

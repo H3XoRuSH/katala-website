@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f7" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1214" />
+  <link rel="icon" type="image/png" href="/assets/katala-icon.png">
+  <meta name="description" content="How Katala handles permissions, local storage and privacy.">
+  <title>Privacy Policy — Katala</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/src/privacy.js"></script>
+</head>
+<body class="policy-page">
+  <div id="policy-header"></div>
+  <main id="main" class="shell policy-main">
+    <a class="text-link policy-back" href="../">← Back to Katala</a>
+    <article class="policy-document">
+      <h1>Katala Privacy Policy</h1>
+      <p class="meta">
+        <strong>Effective Date:</strong> December 22, 2026 &nbsp;|&nbsp;
+        <strong>App Package:</strong> <code>dev.bygab.katala</code>
+      </p>
+
+      <p>
+        Katala is an offline-first, voice-driven reminder application built with privacy by design.
+        <strong>Katala does not collect, transmit, sell, or share any personal data.</strong>
+      </p>
+
+      <h2>1. Zero Network &amp; Zero Data Collection</h2>
+      <ul>
+        <li><strong>No Internet Permission:</strong> Katala does not request the Android <code>INTERNET</code> permission.</li>
+        <li><strong>No Accounts or Servers:</strong> Katala requires no account, sign-in, or cloud backend.</li>
+        <li><strong>No Analytics, Ads, or Crash Trackers:</strong> Katala contains zero analytics SDKs, advertising libraries, or third-party telemetry.</li>
+      </ul>
+
+      <h2>2. Permissions &amp; On-Device Use</h2>
+      <ul>
+        <li><strong>Microphone (<code>RECORD_AUDIO</code> — Optional):</strong> Used only when you actively trigger voice input to capture spoken reminders. Speech recognition runs strictly through Android's on-device recognizer (Android 12+). Audio is processed in memory, is never written to disk, and never leaves your device. You may decline microphone access and type reminders instead.</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>) &amp; Exact Alarms (<code>SCHEDULE_EXACT_ALARM</code>):</strong> Used solely to schedule and deliver your reminders at the exact times you choose.</li>
+        <li><strong>Boot Completed (<code>RECEIVE_BOOT_COMPLETED</code>) &amp; Vibrate (<code>VIBRATE</code>):</strong> Used to restore your pending reminder alarms after your phone restarts and to vibrate when alerts fire.</li>
+      </ul>
+
+      <h2>3. Local Storage &amp; Backups</h2>
+      <p>
+        All reminders, schedules, and app preferences are stored exclusively on your device in local SQLite storage and local preferences.
+        Android automatic cloud backup is disabled (<code>android:allowBackup="false"</code>) so your reminder database is not uploaded by the OS backup service.
+      </p>
+
+      <h2>4. External Actions</h2>
+      <p>
+        When you tap a reminder action (such as opening a phone number in your dialer, pre-filling an SMS message, or opening a web link), Katala hands off that intent directly to your device's default system app (Dialer, Messages, or Browser). Katala does not load web pages internally or track your activity in those external apps.
+      </p>
+
+      <h2>5. Data Retention &amp; Deletion</h2>
+      <p>
+        Because Katala stores all data locally on your device and never transmits it to any server, you have complete control over your data.
+        You can delete individual reminders inside the app, clear all app data in Android Settings, or uninstall Katala to permanently remove all data.
+      </p>
+
+      <h2>6. Children's Privacy</h2>
+      <p>
+        Katala does not collect personal information from anyone, including children under the age of 13.
+      </p>
+
+      <h2>7. Philippine Data Privacy Act (RA 10173) &amp; International Users</h2>
+      <p>
+        Katala operates entirely on-device without collecting or processing personal data on external servers, aligning with data minimization principles under the Philippine Data Privacy Act of 2012 (Republic Act No. 10173) and applicable global privacy laws.
+      </p>
+
+      <h2>8. Changes to This Policy</h2>
+      <p>
+        If future versions of Katala introduce optional features that change how permissions or data are handled, this policy will be updated prior to release with a new effective date.
+      </p>
+
+      <h2>9. Contact</h2>
+      <p>
+        For privacy questions or support, contact
+        <a href="mailto:info-katala@bygab.dev">info-katala@bygab.dev</a>.
+      </p>
+    </article>
+  </main>
+  <div id="policy-footer"></div>
+</body>
+</html>

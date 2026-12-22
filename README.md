@@ -2,7 +2,7 @@
 
 Public product website and privacy policy for Katala, an offline-first reminder app.
 
-Built with Vue 3, Vite, and Node.js. The landing page includes a limited interactive reminder demo and a short video walkthrough. The privacy policy is its own HTML entry, with shared Vue navigation and footer, so its legal content is available even without JavaScript.
+Built with Vue 3, Vite, and Node.js. The landing page includes an interactive reminder demo and a short video walkthrough. The privacy policy is its own HTML entry, with shared Vue navigation and footer, so its legal content is available even without JavaScript.
 
 ## Development
 
@@ -40,6 +40,8 @@ The build outputs both pages and optimized assets in `dist/`.
 - `styles.css` — Shared responsive styles.
 - `assets/` — Katala icon and actual Android app screenshots.
 
-The site has no trackers or analytics integration. The demo uses a few independent example formats in `src/demoReminder.js` and keeps sample reminders in page memory. Keep Katala's production NLP code and compiled artifacts in the private app project, outside the public website and its build output.
+The public demo calls a rate-limited Cloudflare Worker that runs Katala's production parser in the private server environment. Cloudflare Turnstile verifies visitors before requests are accepted. The browser receives only reminder preview fields and keeps up to five sample reminders in page memory. The Worker adapter and generated parser live in the private app checkout under `tools/web-demo/`. Keep production NLP code and compiled artifacts outside the public website and its build output.
+
+For local development, Vite uses independent sample formats in `src/demoReminder.js`, since the protected production API accepts requests from the official website domain. The production build always uses the Worker.
 
 The video and poster can be regenerated with `python scripts/make_demo_video.py <path-to-ffmpeg>` using Pillow and FFmpeg.

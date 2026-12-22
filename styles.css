@@ -172,6 +172,8 @@ nav a:hover, nav a[aria-current="page"] { color: var(--accent); text-decoration:
 .demo-card button:disabled { cursor: wait; opacity: .65; }
 .demo-error { font-size: .85rem; color: var(--ink); }
 .demo-error:not(:empty) { margin-block-start: .7rem; }
+.demo-verification:not(:empty) { margin-block-start: .6rem; }
+.demo-limit { font-size: .88rem; color: var(--muted); }
 .demo-announcement { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .demo-result { display: grid; gap: 1rem; overflow-wrap: anywhere; }
 .demo-original { font-size: .88rem; line-height: 1.5; }

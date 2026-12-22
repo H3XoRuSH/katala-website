@@ -225,7 +225,7 @@ function resetPreview(event) {
       <div class="section-copy">
         <h2 id="demo-title">Try Katala<br>yourself.</h2>
         <p>Type a reminder in English or Taglish. Katala works out what you need to do and when.</p>
-        <p class="demo-privacy">Try a few example phrases right in your browser. The Katala app supports more ways to express your reminders.</p>
+        <p class="demo-privacy">Try Katala’s reminder parser online. Save up to five sample reminders in this demo.</p>
         <a class="text-link demo-watch-link" href="#watch-demo">Watch the 12-second walkthrough</a>
       </div>
       <ReminderDemo />

@@ -29,7 +29,7 @@ export function previewDemoReminder(phrase, now = new Date()) {
     return null
   }
 
-  task = task.replace(/^remind me to\s+/i, '').trim()
+  task = task.replace(/^remind (?:me to|to me to)\s+/i, '').trim()
   if (!task) return null
 
   return {

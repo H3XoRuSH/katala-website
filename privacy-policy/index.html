@@ -35,46 +35,53 @@
         <li><strong>No Analytics, Ads, or Crash Trackers:</strong> Katala contains zero analytics SDKs, advertising libraries, or third-party telemetry.</li>
       </ul>
 
-      <h2>2. Permissions &amp; On-Device Use</h2>
+      <h2>2. Optional In-App Purchase (Katala Pro)</h2>
+      <p>
+        Katala offers an optional one-time in-app purchase (<strong>Katala Pro</strong>) to unlock unlimited active reminders.
+        Purchases and purchase restores are handled directly by <strong>Google Play Billing</strong> (Android) or <strong>Apple StoreKit</strong> (iOS) through your device's app store (<code>com.android.vending.BILLING</code> on Android).
+        Katala never sees, collects, or stores your payment details, billing address, or store account credentials, and caches only a local unlock flag on your device so Katala Pro continues working offline.
+      </p>
+
+      <h2>3. Permissions &amp; On-Device Use</h2>
       <ul>
         <li><strong>Microphone (<code>RECORD_AUDIO</code>, optional):</strong> Used only when you actively trigger voice input to capture spoken reminders. Speech recognition runs strictly through Android's on-device recognizer (Android 12+). Audio is processed in memory, is never written to disk, and never leaves your device. You may decline microphone access and type reminders instead.</li>
         <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>) &amp; Exact Alarms (<code>SCHEDULE_EXACT_ALARM</code>):</strong> Used solely to schedule and deliver your reminders at the exact times you choose.</li>
         <li><strong>Boot Completed (<code>RECEIVE_BOOT_COMPLETED</code>) &amp; Vibrate (<code>VIBRATE</code>):</strong> Used to restore your pending reminder alarms after your phone restarts and to vibrate when alerts fire.</li>
       </ul>
 
-      <h2>3. Local Storage &amp; Backups</h2>
+      <h2>4. Local Storage &amp; Backups</h2>
       <p>
         All reminders, schedules, and app preferences are stored exclusively on your device in local SQLite storage and local preferences.
         Android automatic cloud backup is disabled (<code>android:allowBackup="false"</code>) so your reminder database is not uploaded by the OS backup service.
       </p>
 
-      <h2>4. External Actions</h2>
+      <h2>5. External Actions</h2>
       <p>
         When you tap a reminder action (such as opening a phone number in your dialer, pre-filling an SMS message, or opening a web link), Katala hands off that intent directly to your device's default system app (Dialer, Messages, or Browser). Katala does not load web pages internally or track your activity in those external apps.
       </p>
 
-      <h2>5. Data Retention &amp; Deletion</h2>
+      <h2>6. Data Retention &amp; Deletion</h2>
       <p>
         Because Katala stores all data locally on your device and never transmits it to any server, you have complete control over your data.
         You can delete individual reminders inside the app, clear all app data in Android Settings, or uninstall Katala to permanently remove all data.
       </p>
 
-      <h2>6. Children's Privacy</h2>
+      <h2>7. Children's Privacy</h2>
       <p>
         Katala does not collect personal information from anyone, including children under the age of 13.
       </p>
 
-      <h2>7. Philippine Data Privacy Act (RA 10173) &amp; International Users</h2>
+      <h2>8. Philippine Data Privacy Act (RA 10173) &amp; International Users</h2>
       <p>
         Katala operates entirely on-device without collecting or processing personal data on external servers, aligning with data minimization principles under the Philippine Data Privacy Act of 2012 (Republic Act No. 10173) and applicable global privacy laws.
       </p>
 
-      <h2>8. Changes to This Policy</h2>
+      <h2>9. Changes to This Policy</h2>
       <p>
         If future versions of Katala introduce optional features that change how permissions or data are handled, this policy will be updated prior to release with a new effective date.
       </p>
 
-      <h2>9. Contact</h2>
+      <h2>10. Contact</h2>
       <p>
         For privacy questions or support, contact
         <a href="mailto:info-katala@bygab.dev">info-katala@bygab.dev</a>.

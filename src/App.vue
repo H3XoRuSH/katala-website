@@ -19,9 +19,46 @@ const sections = [
   { id: 'support', label: 'Support', href: '#support' },
 ]
 
+const phraseExamples = [
+  { phrase: '“Bukas ng 9am”', lang: 'fil', parsed: 'Tomorrow · 9:00 AM' },
+  { phrase: '“In 20 minutes”', lang: undefined, parsed: 'Today · in 20 min' },
+  { phrase: '“Sa Lunes”', lang: 'fil', parsed: 'Next Mon · 9:00 AM' },
+]
+
+const routineDays = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
+
 const activeSection = ref('intro')
+const featuresSection = ref(null)
+const featuresInView = ref(false)
+const activePhraseIndex = ref(0)
 
 let cleanupScrollSync = null
+let cleanupFeatureMotion = null
+let phraseTimer = null
+
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+function stopPhraseCycle() {
+  if (phraseTimer !== null) {
+    clearInterval(phraseTimer)
+    phraseTimer = null
+  }
+}
+
+function startPhraseCycle() {
+  stopPhraseCycle()
+  if (!featuresInView.value || prefersReducedMotion()) return
+  phraseTimer = window.setInterval(() => {
+    activePhraseIndex.value = (activePhraseIndex.value + 1) % phraseExamples.length
+  }, 2800)
+}
+
+function selectPhrase(index) {
+  activePhraseIndex.value = index
+  startPhraseCycle()
+}
 
 function syncFromSnapTarget(target) {
   if (!target) return
@@ -98,6 +135,10 @@ onMounted(() => {
 
   if (!supportsSnapEvents) {
     snapTargets.forEach(target => observer.observe(target))
+    cleanupScrollSync = () => {
+      cancelAnimationFrame(rafId)
+      observer.disconnect()
+    }
   } else {
     // Also observe for initial hash loads or short viewports where scroll-snap is disabled.
     const mq = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 36rem)')
@@ -116,17 +157,38 @@ onMounted(() => {
       mq.removeEventListener('change', syncObserverMode)
       observer.disconnect()
     }
-    return
   }
 
-  cleanupScrollSync = () => {
-    cancelAnimationFrame(rafId)
-    observer.disconnect()
+  const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const handleReducedMotionChange = () => {
+    if (reducedMotionMq.matches) stopPhraseCycle()
+    else startPhraseCycle()
+  }
+  reducedMotionMq.addEventListener('change', handleReducedMotionChange)
+
+  const featureObserver = new IntersectionObserver(
+    (entries) => {
+      const entry = entries[0]
+      featuresInView.value = Boolean(entry?.isIntersecting)
+      if (featuresInView.value) startPhraseCycle()
+      else stopPhraseCycle()
+    },
+    { threshold: 0.2 },
+  )
+  if (featuresSection.value) {
+    featureObserver.observe(featuresSection.value)
+  }
+
+  cleanupFeatureMotion = () => {
+    stopPhraseCycle()
+    reducedMotionMq.removeEventListener('change', handleReducedMotionChange)
+    featureObserver.disconnect()
   }
 })
 
 onBeforeUnmount(() => {
   cleanupScrollSync?.()
+  cleanupFeatureMotion?.()
 })
 
 function tiltPreview(event) {
@@ -231,31 +293,107 @@ function resetPreview(event) {
       <ReminderDemo />
     </section>
 
-    <section id="features" class="section features-section" aria-labelledby="features-title">
+    <section id="features" ref="featuresSection" class="section features-section" aria-labelledby="features-title">
       <div class="shell">
         <div class="section-intro">
           <h2 id="features-title">Built for real life.</h2>
           <p>From a quick errand to the important things you can't afford to forget.</p>
         </div>
-        <div class="feature-grid">
+        <div class="feature-grid" :data-motion="featuresInView ? 'running' : 'paused'">
           <article class="feature-card feature-large">
-            <div class="feature-large-copy">
-              <h3>Speak naturally.</h3>
-              <p>“Pay the bills sa Friday” feels as natural as “Remind me tomorrow.” Katala understands common English and Taglish time expressions.</p>
+            <div class="feature-card-surface">
+              <div class="feature-large-copy">
+                <h3>Speak naturally.</h3>
+                <p>“Pay the bills sa Friday” feels as natural as “Remind me tomorrow.” Katala understands common English and Taglish time expressions.</p>
+              </div>
+              <div class="phrase-showcase">
+                <div class="phrase-strip" role="group" aria-label="Sample Taglish and English time phrases">
+                  <button
+                    v-for="(item, index) in phraseExamples"
+                    :key="item.phrase"
+                    type="button"
+                    class="phrase-chip"
+                    :class="{ 'is-active': activePhraseIndex === index }"
+                    :aria-pressed="activePhraseIndex === index"
+                    :lang="item.lang"
+                    @click="selectPhrase(index)"
+                  >
+                    {{ item.phrase }}
+                  </button>
+                </div>
+                <div class="phrase-parsed" aria-live="polite">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6" />
+                    <polyline points="8,4.75 8,8 10.25,9.5" />
+                  </svg>
+                  <Transition name="phrase-pop" mode="out-in">
+                    <span :key="phraseExamples[activePhraseIndex].parsed">{{ phraseExamples[activePhraseIndex].parsed }}</span>
+                  </Transition>
+                </div>
+              </div>
             </div>
-            <div class="phrase-strip"><span lang="fil">“Bukas ng 9am”</span><span>“In 20 minutes”</span><span lang="fil">“Sa Lunes”</span></div>
           </article>
           <article class="feature-card">
-            <h3>Keep your routines.</h3>
-            <p>Set recurring reminders for daily habits, weekly tasks, monthly bills, and more.</p>
+            <div class="feature-card-surface">
+              <div class="micro-scene micro-routines" aria-hidden="true">
+                <span
+                  v-for="(day, index) in routineDays"
+                  :key="index"
+                  class="routine-day"
+                  :style="{ '--i': index }"
+                >
+                  <span class="routine-dot">
+                    <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="2.5,6.2 5,8.7 9.5,3.5" />
+                    </svg>
+                  </span>
+                  <span class="routine-label">{{ day }}</span>
+                </span>
+              </div>
+              <h3>Keep your routines.</h3>
+              <p>Set recurring reminders for daily habits, weekly tasks, monthly bills, and more.</p>
+            </div>
           </article>
           <article class="feature-card">
-            <h3>A little extra nudge.</h3>
-            <p>Configure follow-up alerts when a single notification isn't enough.</p>
+            <div class="feature-card-surface">
+              <div class="micro-scene micro-nudge" aria-hidden="true">
+                <div class="nudge-pill">
+                  <span class="nudge-bell-wrap">
+                    <span class="nudge-ring nudge-ring-a"></span>
+                    <span class="nudge-ring nudge-ring-b"></span>
+                    <svg class="nudge-bell" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4.2 6.5a3.8 3.8 0 0 1 7.6 0c0 3 1.2 4.1 1.7 4.6H2.5c.5-.5 1.7-1.6 1.7-4.6Z" />
+                      <path d="M6.6 13.1a1.6 1.6 0 0 0 2.8 0" />
+                    </svg>
+                  </span>
+                  <span class="nudge-copy">
+                    <strong>Pay bills</strong>
+                    <span class="nudge-meta">9:00 AM</span>
+                  </span>
+                  <span class="nudge-badge">+5m nudge</span>
+                </div>
+              </div>
+              <h3>A little extra nudge.</h3>
+              <p>Configure follow-up alerts when a single notification isn't enough.</p>
+            </div>
           </article>
           <article class="feature-card">
-            <h3>See what's ahead.</h3>
-            <p>Keep track of today, upcoming tasks, and completed reminders. Get warned about nearby schedule conflicts.</p>
+            <div class="feature-card-surface">
+              <div class="micro-scene micro-timeline" aria-hidden="true">
+                <div class="timeline-row timeline-row-a">
+                  <span class="timeline-time">2:00</span>
+                  <span class="timeline-title">Dentist</span>
+                  <span class="timeline-dot"></span>
+                </div>
+                <div class="timeline-row timeline-row-b">
+                  <span class="timeline-time">2:15</span>
+                  <span class="timeline-title">Team sync</span>
+                  <span class="timeline-conflict">Nearby</span>
+                </div>
+              </div>
+              <h3>See what's ahead.</h3>
+              <p>Keep track of today, upcoming tasks, and completed reminders. Get warned about nearby schedule conflicts.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -264,7 +402,9 @@ function resetPreview(event) {
     <section id="privacy" class="section shell privacy-section" aria-labelledby="privacy-title">
       <div class="privacy-panel">
         <div class="privacy-art" aria-hidden="true">
-          <div class="privacy-orbit orbit-outer"></div><div class="privacy-orbit orbit-inner"></div>
+          <div class="privacy-orbit orbit-outer"></div>
+          <div class="privacy-orbit orbit-inner"></div>
+          <div class="privacy-pulse"></div>
           <img :src="logo" width="160" height="160" alt="" loading="lazy">
         </div>
         <div class="privacy-copy">

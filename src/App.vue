@@ -1,10 +1,18 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import logo from '../assets/katala-icon.png'
 import homeScreenshot from '../assets/app-home.png'
 import previewScreenshot from '../assets/app-preview.png'
+
+const sections = [
+  { id: 'intro', label: 'Overview', href: '#intro' },
+  { id: 'how-it-works', label: 'How it works', href: '#how-it-works' },
+  { id: 'features', label: 'Features', href: '#features' },
+  { id: 'privacy', label: 'Privacy', href: '#privacy' },
+  { id: 'support', label: 'Support', href: '#support' },
+]
 
 const examples = [
   {
@@ -36,6 +44,131 @@ const examples = [
 const selected = ref('call')
 const example = computed(() => examples.find(item => item.id === selected.value))
 
+const activeSection = ref('intro')
+
+let cleanupScrollSync = null
+
+function syncFromSnapTarget(target) {
+  if (!target) return
+
+  if (target.matches('.site-header') || target.id === 'intro') {
+    activeSection.value = 'intro'
+    return
+  }
+
+  if (target.id === 'how-it-works') {
+    activeSection.value = 'how-it-works'
+    return
+  }
+
+  if (target.id === 'features') {
+    activeSection.value = 'features'
+    return
+  }
+
+  if (target.id === 'privacy') {
+    activeSection.value = 'privacy'
+    return
+  }
+
+  if (target.id === 'support') {
+    activeSection.value = 'support'
+  }
+}
+
+function getScrollBehavior() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
+
+function jumpToSection(section) {
+  activeSection.value = section.id
+  if (section.id === 'intro') {
+    window.scrollTo({ top: 0, behavior: getScrollBehavior() })
+    return
+  }
+  document.getElementById(section.id)?.scrollIntoView({
+    behavior: getScrollBehavior(),
+    block: 'start',
+  })
+}
+
+onMounted(() => {
+  const snapTargets = Array.from(
+    document.querySelectorAll('.site-header, #how-it-works, #features, #privacy, #support'),
+  )
+
+  const syncCurrentTarget = () => {
+    const closest = snapTargets.reduce((best, target) => {
+      const distance = Math.abs(target.getBoundingClientRect().top)
+      return !best || distance < best.distance ? { target, distance } : best
+    }, null)
+
+    if (closest) {
+      syncFromSnapTarget(closest.target)
+    }
+  }
+
+  const rafId = requestAnimationFrame(syncCurrentTarget)
+
+  const handleSnap = (event) => {
+    syncFromSnapTarget(event.snapTargetBlock)
+  }
+
+  const supportsSnapEvents = 'onscrollsnapchange' in document
+  if (supportsSnapEvents) {
+    document.addEventListener('scrollsnapchanging', handleSnap)
+    document.addEventListener('scrollsnapchange', handleSnap)
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top))
+
+      if (visible[0]) {
+        syncFromSnapTarget(visible[0].target)
+      }
+    },
+    {
+      rootMargin: '-18% 0px -58% 0px',
+      threshold: 0,
+    },
+  )
+
+  if (!supportsSnapEvents) {
+    snapTargets.forEach(target => observer.observe(target))
+  } else {
+    // Also observe for initial hash loads or short viewports where scroll-snap is disabled.
+    const mq = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 36rem)')
+    const syncObserverMode = () => {
+      observer.disconnect()
+      if (!mq.matches) {
+        snapTargets.forEach(target => observer.observe(target))
+      }
+    }
+    syncObserverMode()
+    mq.addEventListener('change', syncObserverMode)
+    cleanupScrollSync = () => {
+      cancelAnimationFrame(rafId)
+      document.removeEventListener('scrollsnapchanging', handleSnap)
+      document.removeEventListener('scrollsnapchange', handleSnap)
+      mq.removeEventListener('change', syncObserverMode)
+      observer.disconnect()
+    }
+    return
+  }
+
+  cleanupScrollSync = () => {
+    cancelAnimationFrame(rafId)
+    observer.disconnect()
+  }
+})
+
+onBeforeUnmount(() => {
+  cleanupScrollSync?.()
+})
+
 function tiltPreview(event) {
   if (event.pointerType !== 'mouse' || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return
 
@@ -56,46 +189,62 @@ function resetPreview(event) {
 
 <template>
   <SiteHeader />
+  <nav class="section-rail" aria-label="Page sections">
+    <a
+      v-for="section in sections"
+      :key="section.id"
+      :href="section.href"
+      class="section-rail-link"
+      :aria-label="section.label"
+      :aria-current="activeSection === section.id ? 'location' : undefined"
+      @click.prevent="jumpToSection(section)"
+    >
+      <span class="section-rail-dot" aria-hidden="true"></span>
+      <span class="section-rail-tip" aria-hidden="true">{{ section.label }}</span>
+    </a>
+  </nav>
   <main id="main">
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title" aria-label="Say it. Set it. Remember it.">
-          <span class="hero-line"><span>Say it. Set it.</span></span>
-          <span class="hero-line"><span>Remember it.</span></span>
-        </h1>
-        <p class="hero-lead">Say what's on your mind. Katala turns everyday words into reminders, keeps your plans close, and lets you get on with life.</p>
-        <div class="hero-actions">
-          <a class="button" href="#how-it-works">See how it works</a>
-          <a class="text-link" href="privacy-policy/">Made for privacy</a>
-        </div>
-        <ul class="hero-points" aria-label="Katala benefits">
-          <li><span aria-hidden="true">✓</span> Works offline</li>
-          <li><span aria-hidden="true">✓</span> English &amp; Taglish</li>
-          <li><span aria-hidden="true">✓</span> No account needed</li>
-        </ul>
-      </div>
-
-      <figure class="hero-visual">
-        <div class="visual-inset" @pointermove="tiltPreview" @pointerleave="resetPreview" @pointercancel="resetPreview">
-          <div class="screen-layer screen-layer-primary">
-            <img class="app-screen screenshot-primary" :src="homeScreenshot" alt="Katala home screen with the reminder overview and upcoming reminders" width="1080" height="2400" fetchpriority="high">
+    <div id="intro" class="landing-intro">
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title" aria-label="Say it. Set it. Remember it.">
+            <span class="hero-line"><span>Say it. Set it.</span></span>
+            <span class="hero-line"><span>Remember it.</span></span>
+          </h1>
+          <p class="hero-lead">Say what's on your mind. Katala turns everyday words into reminders, keeps your plans close, and lets you get on with life.</p>
+          <div class="hero-actions">
+            <a class="button" href="#how-it-works">See how it works</a>
+            <a class="text-link" href="privacy-policy/">Made for privacy</a>
           </div>
-          <div class="screen-layer screen-layer-secondary">
-            <img class="app-screen screenshot-secondary" :src="previewScreenshot" alt="Katala reminder creation preview showing the parsed reminder and its scheduled time" width="1080" height="2400">
-          </div>
+          <ul class="hero-points" aria-label="Katala benefits">
+            <li><span aria-hidden="true">✓</span> Works offline</li>
+            <li><span aria-hidden="true">✓</span> English &amp; Taglish</li>
+            <li><span aria-hidden="true">✓</span> No account needed</li>
+          </ul>
         </div>
-        <figcaption>Katala on Android</figcaption>
-      </figure>
-    </section>
 
-    <section class="trust-band" aria-label="Privacy commitments">
-      <div class="shell trust-inner">
-        <span>Private by design.</span>
-        <span><b>0</b> cloud accounts</span>
-        <span><b>0</b> tracking SDKs</span>
-        <span><b>0</b> ads</span>
-      </div>
-    </section>
+        <figure class="hero-visual">
+          <div class="visual-inset" @pointermove="tiltPreview" @pointerleave="resetPreview" @pointercancel="resetPreview">
+            <div class="screen-layer screen-layer-primary">
+              <img class="app-screen screenshot-primary" :src="homeScreenshot" alt="Katala home screen with the reminder overview and upcoming reminders" width="1080" height="2400" fetchpriority="high">
+            </div>
+            <div class="screen-layer screen-layer-secondary">
+              <img class="app-screen screenshot-secondary" :src="previewScreenshot" alt="Katala reminder creation preview showing the parsed reminder and its scheduled time" width="1080" height="2400">
+            </div>
+          </div>
+          <figcaption>Katala on Android</figcaption>
+        </figure>
+      </section>
+
+      <section class="trust-band" aria-label="Privacy commitments">
+        <div class="shell trust-inner">
+          <span>Private by design.</span>
+          <span><b>0</b> cloud accounts</span>
+          <span><b>0</b> tracking SDKs</span>
+          <span><b>0</b> ads</span>
+        </div>
+      </section>
+    </div>
 
     <section id="how-it-works" class="section shell demo-section" aria-labelledby="demo-title">
       <div class="section-copy">
@@ -143,8 +292,10 @@ function resetPreview(event) {
         </div>
         <div class="feature-grid">
           <article class="feature-card feature-large">
-            <h3>Speak naturally.</h3>
-            <p>“Pay the bills sa Friday” feels as natural as “Remind me tomorrow.” Katala understands common English and Taglish time expressions.</p>
+            <div class="feature-large-copy">
+              <h3>Speak naturally.</h3>
+              <p>“Pay the bills sa Friday” feels as natural as “Remind me tomorrow.” Katala understands common English and Taglish time expressions.</p>
+            </div>
             <div class="phrase-strip"><span lang="fil">“Bukas ng 9am”</span><span>“In 20 minutes”</span><span lang="fil">“Sa Lunes”</span></div>
           </article>
           <article class="feature-card">
@@ -156,10 +307,6 @@ function resetPreview(event) {
             <p>Configure follow-up alerts when a single notification isn't enough.</p>
           </article>
           <article class="feature-card">
-            <h3>Act right away.</h3>
-            <p>Open a call, message, or link from a reminder when it's time to do something.</p>
-          </article>
-          <article class="feature-card">
             <h3>See what's ahead.</h3>
             <p>Keep track of today, upcoming tasks, and completed reminders. Get warned about nearby schedule conflicts.</p>
           </article>
@@ -167,7 +314,7 @@ function resetPreview(event) {
       </div>
     </section>
 
-    <section class="section shell privacy-section" aria-labelledby="privacy-title">
+    <section id="privacy" class="section shell privacy-section" aria-labelledby="privacy-title">
       <div class="privacy-panel">
         <div class="privacy-art" aria-hidden="true">
           <div class="privacy-orbit orbit-outer"></div><div class="privacy-orbit orbit-inner"></div>

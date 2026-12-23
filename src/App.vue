@@ -4,10 +4,10 @@ import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import ReminderDemo from './components/ReminderDemo.vue'
 import BetaSignup from './components/BetaSignup.vue'
+import WidgetShowcase from './components/WidgetShowcase.vue'
 import logo from '../assets/katala-icon.png'
 import homeScreenshot from '../assets/app-home.png'
 import previewScreenshot from '../assets/app-preview.png'
-import widgetScreenshot from '../assets/app-widget.png'
 
 const demoVideo = `${import.meta.env.BASE_URL}demo/katala-demo.mp4`
 const demoPoster = `${import.meta.env.BASE_URL}demo/katala-demo-poster.jpg`
@@ -408,14 +408,7 @@ function resetPreview(event) {
                   <li>Floating voice</li>
                 </ul>
               </div>
-              <img
-                class="widget-preview"
-                :src="widgetScreenshot"
-                alt="Katala Android home screen widgets showing the 4x2 Reminders list and 4x1 Quick Bar with 1-tap voice capture"
-                width="1008"
-                height="1008"
-                loading="lazy"
-              >
+              <WidgetShowcase :active="featuresInView" />
             </div>
           </article>
         </div>
@@ -440,9 +433,9 @@ function resetPreview(event) {
 
     <section id="beta" class="section shell beta-section" aria-labelledby="beta-title">
       <div class="section-copy">
-        <span class="beta-eyebrow">Google Play Closed Beta &middot; Philippines</span>
+        <span class="beta-eyebrow">Internal Testing &middot; Closed Beta Targeted for 2027</span>
         <h2 id="beta-title">Try Katala before launch.</h2>
-        <p>We&rsquo;re running a 14-day closed beta on Google Play before public release. Pre-register your Android email to get early access and help shape Katala.</p>
+        <p>We&rsquo;re currently in internal testing, with our 14-day Google Play closed beta targeted for 2027 before public release. Pre-register your Android email to get early access and help shape Katala.</p>
         <ul class="beta-points" aria-label="Beta tester details">
           <li><span aria-hidden="true">✓</span> Free early access via Google Play</li>
           <li><span aria-hidden="true">✓</span> Android 8.0+ (Philippines launch)</li>
@@ -485,7 +478,7 @@ function resetPreview(event) {
         </details>
         <details>
           <summary>Where can I get Katala?</summary>
-          <p>Katala is preparing for Google Play on Android. <a href="#beta">Pre-register for the Android beta</a> for early access, or email <a href="mailto:info-katala@bygab.dev">info-katala@bygab.dev</a>.</p>
+          <p>Katala is currently in internal testing on Android, with our Google Play closed beta targeted for 2027. <a href="#beta">Pre-register for the Android beta</a> for early access, or email <a href="mailto:info-katala@bygab.dev">info-katala@bygab.dev</a>.</p>
         </details>
       </div>
     </section>

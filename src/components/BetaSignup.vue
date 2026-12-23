@@ -110,7 +110,7 @@ async function resetForm() {
         {{ alreadyRegistered ? "You're already on the list." : "You're on the beta list." }}
       </h3>
       <p>
-        We saved <strong>{{ submittedEmail }}</strong> and will send your Google Play Closed Test invite link as soon as testing opens.
+        We saved <strong>{{ submittedEmail }}</strong> and will send your Google Play Closed Test invite link when our 2027 closed beta opens.
       </p>
       <button type="button" class="demo-text-button beta-reset" @click="resetForm">
         Register another email

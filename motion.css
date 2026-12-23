@@ -120,6 +120,12 @@
   100% { opacity: 0; scale: 1.55; }
 }
 
+@keyframes widget-mic-ripple {
+  0%, 56% { opacity: 0; scale: .9; }
+  64% { opacity: .62; scale: 1.02; }
+  88%, 100% { opacity: 0; scale: 1.65; }
+}
+
 @keyframes scroll-stage {
   entry 0% { opacity: .15; translate: 0 var(--reveal-distance, 2.25rem); scale: var(--reveal-scale, .96); }
   entry 65%, exit 15% { opacity: 1; translate: 0 0; scale: 1; }
@@ -499,6 +505,49 @@
   .timeline-conflict {
     animation: timeline-badge-pop 5.2s var(--ease-spring) infinite;
     animation-play-state: var(--scene-play);
+  }
+
+  .widget-mic-ring {
+    animation: widget-mic-ripple 5s var(--ease-out) infinite;
+    animation-play-state: var(--scene-play);
+  }
+
+  .widget-mic-ring-alt {
+    animation-delay: 2.5s;
+  }
+
+  .widget-row.is-done .widget-check {
+    animation: check-pop .32s var(--ease-spring);
+  }
+
+  .widget-mic-btn:active {
+    transform: scale(.93);
+  }
+
+  .widget-swap-enter-active,
+  .widget-swap-leave-active {
+    transition: opacity .22s ease, transform .26s var(--ease-spring);
+  }
+
+  .widget-swap-enter-from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  .widget-swap-leave-to {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  .widget-voice-enter-active,
+  .widget-voice-leave-active {
+    transition: opacity .22s ease, transform .28s var(--ease-spring);
+  }
+
+  .widget-voice-enter-from,
+  .widget-voice-leave-to {
+    opacity: 0;
+    transform: translateY(8px) scale(.96);
   }
 
   /* Privacy panel hover pulse */

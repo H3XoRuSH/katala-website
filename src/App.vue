@@ -440,11 +440,11 @@ function resetPreview(event) {
       <div class="faq">
         <details>
           <summary>Does Katala need an internet connection?</summary>
-          <p>Core reminder features work offline. On Android 12 and newer, voice input requires a supported on-device speech recognizer and installed speech resources. You can always type your reminders.</p>
+          <p>No. Reminders, Taglish text parsing, exact alarms, and storage all work completely offline with zero Katala servers. Taglish voice dictation uses your device's built-in Speech Services when online and automatically falls back to offline English voice or typing when you have no signal.</p>
         </details>
         <details>
           <summary>Can I speak in Taglish?</summary>
-          <p>Yes. Katala understands common English and Filipino time expressions, including mixed-language commands. Voice transcription depends on the speech recognizer available on your phone.</p>
+          <p>Yes. Katala parses everyday English and Taglish expressions locally on your phone, and uses Android's built-in Speech Services for mixed Taglish voice dictation when online. Without signal, you can type in Taglish or speak in English.</p>
         </details>
         <details>
           <summary>Where are my reminders stored?</summary>

@@ -19,7 +19,7 @@
     <article class="policy-document">
       <h1>Katala Privacy Policy</h1>
       <p class="meta">
-        <strong>Effective Date:</strong> December 22, 2026 &nbsp;|&nbsp;
+        <strong>Effective Date:</strong> December 23, 2026 &nbsp;|&nbsp;
         <strong>App Package:</strong> <code>dev.bygab.katala</code>
       </p>
 
@@ -42,9 +42,9 @@
         Katala never sees, collects, or stores your payment details, billing address, or store account credentials, and caches only a local unlock flag on your device so Katala Pro continues working offline.
       </p>
 
-      <h2>3. Permissions &amp; On-Device Use</h2>
+      <h2>3. Permissions &amp; Voice Input</h2>
       <ul>
-        <li><strong>Microphone (<code>RECORD_AUDIO</code>, optional):</strong> Used only when you actively trigger voice input to capture spoken reminders. Speech recognition runs strictly through Android's on-device recognizer (Android 12+). Audio is processed in memory, is never written to disk, and never leaves your device. You may decline microphone access and type reminders instead.</li>
+        <li><strong>Microphone (<code>RECORD_AUDIO</code>, optional):</strong> Used only when you actively trigger voice input to capture spoken reminders. Katala never saves audio to disk and sends nothing to Katala servers. To support mixed English and Taglish dictation, Katala delegates speech-to-text transcription to your device's built-in Speech Services (such as Google Speech Services on Android), which may process audio via your OS speech provider when online, and automatically falls back to on-device English recognition when offline. You may decline microphone access and type reminders in English or Taglish completely offline.</li>
         <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>) &amp; Exact Alarms (<code>SCHEDULE_EXACT_ALARM</code>):</strong> Used solely to schedule and deliver your reminders at the exact times you choose.</li>
         <li><strong>Boot Completed (<code>RECEIVE_BOOT_COMPLETED</code>) &amp; Vibrate (<code>VIBRATE</code>):</strong> Used to restore your pending reminder alarms after your phone restarts and to vibrate when alerts fire.</li>
       </ul>
@@ -73,7 +73,7 @@
 
       <h2>8. Philippine Data Privacy Act (RA 10173) &amp; International Users</h2>
       <p>
-        Katala operates entirely on-device without collecting or processing personal data on external servers, aligning with data minimization principles under the Philippine Data Privacy Act of 2012 (Republic Act No. 10173) and applicable global privacy laws.
+        Katala stores and parses all reminders locally on your device without operating external servers or collecting personal data, aligning with data minimization principles under the Philippine Data Privacy Act of 2012 (Republic Act No. 10173) and applicable global privacy laws. Optional voice transcription is handled solely by your device's system Speech Services under your OS provider's settings.
       </p>
 
       <h2>9. Changes to This Policy</h2>

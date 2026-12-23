@@ -55,9 +55,9 @@
         Android automatic cloud backup is disabled (<code>android:allowBackup="false"</code>) so your reminder database is not uploaded by the OS backup service.
       </p>
 
-      <h2>5. External Actions</h2>
+      <h2>5. External Actions &amp; Supported App Shortcuts</h2>
       <p>
-        When you tap a reminder action (such as opening a phone number in your dialer, pre-filling an SMS message, or opening a web link), Katala hands off that intent directly to your device's default system app (Dialer, Messages, or Browser). Katala does not load web pages internally or track your activity in those external apps.
+        When you tap a reminder action (such as opening a phone number in your dialer, opening Messages, opening a web link, or launching a supported app like GCash, Maya, Messenger, Viber, Shopee, or Grab), Katala hands off that intent directly to the target app on your device. To hide unavailable shortcuts, Katala checks only a fixed allowlist of supported package IDs declared in Android's standard <code>&lt;queries&gt;</code> manifest section—never <code>QUERY_ALL_PACKAGES</code>. Katala does not load web pages internally, read data from other apps, or track your activity in those external apps.
       </p>
 
       <h2>6. Data Retention &amp; Deletion</h2>

@@ -5,9 +5,9 @@ import { previewDemoReminder } from '../demoReminder.js'
 import { requestDemoPreview } from '../demoService.js'
 
 const examples = [
-  'Call Mama bukas ng 9am',
-  'Submit my report in 20 minutes',
-  'Water the plants every day at 7am',
+  'Bayad ng kuryente sa GCash tuwing 15 at 30',
+  'Tawagan si Mama sa makalawa ng 3pm',
+  'Drink water in 20 minutes',
 ]
 
 const phrase = ref('')
@@ -191,6 +191,7 @@ async function removeReminder(id) {
           <dl class="demo-details">
             <div><dt>When</dt><dd>{{ dateFormatter.format(result.scheduledTime) }}</dd></div>
             <div><dt>Repeat</dt><dd>{{ result.recurrence }}</dd></div>
+            <div v-if="result.actionLabel"><dt>App action</dt><dd>{{ result.actionLabel }}</dd></div>
           </dl>
           <button class="button demo-primary" type="button" @click="saveReminder">Save reminder</button>
         </div>
@@ -210,7 +211,9 @@ async function removeReminder(id) {
                 <div class="demo-reminder-text">
                   <strong>{{ item.title }}</strong>
                   <p>{{ dateFormatter.format(item.scheduledTime) }}</p>
-                  <small v-if="item.recurrence !== 'Does not repeat'">{{ item.recurrence }}</small>
+                  <small v-if="item.recurrence !== 'Does not repeat' || item.actionLabel">
+                    {{ [item.recurrence !== 'Does not repeat' ? item.recurrence : null, item.actionLabel].filter(Boolean).join(' · ') }}
+                  </small>
                 </div>
               </div>
               <button class="demo-text-button demo-remove" type="button" :aria-label="`Remove ${item.title}`" @click="removeReminder(item.id)">Remove</button>

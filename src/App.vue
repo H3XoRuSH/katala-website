@@ -22,9 +22,10 @@ const sections = [
 ]
 
 const phraseExamples = [
+  { phrase: '“Tuwing 15 at 30”', lang: 'fil', parsed: 'Payday · 15th & 30th' },
+  { phrase: '“Sa makalawa ng 3pm”', lang: 'fil', parsed: 'In 2 days · 3:00 PM' },
   { phrase: '“Bukas ng 9am”', lang: 'fil', parsed: 'Tomorrow · 9:00 AM' },
   { phrase: '“In 20 minutes”', lang: undefined, parsed: 'Today · in 20 min' },
-  { phrase: '“Sa Lunes”', lang: 'fil', parsed: 'Next Mon · 9:00 AM' },
 ]
 
 const routineDays = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
@@ -241,9 +242,9 @@ function resetPreview(event) {
             <a class="text-link" href="#watch-demo">See how it works</a>
           </div>
           <ul class="hero-points" aria-label="Katala benefits">
-            <li><span aria-hidden="true">✓</span> Works offline</li>
             <li><span aria-hidden="true">✓</span> English &amp; Taglish</li>
-            <li><span aria-hidden="true">✓</span> No account needed</li>
+            <li><span aria-hidden="true">✓</span> 1-tap PH app actions</li>
+            <li><span aria-hidden="true">✓</span> Works offline &middot; No account</li>
           </ul>
         </div>
 
@@ -306,7 +307,7 @@ function resetPreview(event) {
             <div class="feature-card-surface">
               <div class="feature-large-copy">
                 <h3>Speak naturally.</h3>
-                <p>“Pay the bills sa Friday” feels as natural as “Remind me tomorrow.” Katala understands common English and Taglish time expressions.</p>
+                <p>“Bayad ng kuryente tuwing 15 at 30” feels as natural as “Remind me tomorrow.” Katala understands everyday English, Taglish slang, and PH payday schedules.</p>
               </div>
               <div class="phrase-showcase">
                 <div class="phrase-strip" role="group" aria-label="Sample Taglish and English time phrases">
@@ -352,8 +353,8 @@ function resetPreview(event) {
                   <span class="routine-label">{{ day }}</span>
                 </span>
               </div>
-              <h3>Keep your routines.</h3>
-              <p>Set recurring reminders for daily habits, weekly tasks, monthly bills, and more.</p>
+              <h3>Keep your routines &amp; paydays.</h3>
+              <p>Set recurring reminders for daily habits, weekly tasks, monthly bills, and PH paydays like kinsenas, katapusan, and 15th &amp; 30th.</p>
             </div>
           </article>
           <article class="feature-card">
@@ -376,25 +377,25 @@ function resetPreview(event) {
                 </div>
               </div>
               <h3>A little extra nudge.</h3>
-              <p>Configure follow-up alerts when a single notification isn't enough.</p>
+              <p>Turn on Nag Mode follow-up alerts when one ping isn't enough, and get warned about nearby schedule conflicts.</p>
             </div>
           </article>
           <article class="feature-card">
             <div class="feature-card-surface">
               <div class="micro-scene micro-timeline" aria-hidden="true">
                 <div class="timeline-row timeline-row-a">
-                  <span class="timeline-time">2:00</span>
-                  <span class="timeline-title">Dentist</span>
-                  <span class="timeline-dot"></span>
+                  <span class="timeline-time">3:00</span>
+                  <span class="timeline-title">Call Mama</span>
+                  <span class="timeline-pill">Messenger</span>
                 </div>
                 <div class="timeline-row timeline-row-b">
-                  <span class="timeline-time">2:15</span>
-                  <span class="timeline-title">Team sync</span>
-                  <span class="timeline-conflict">Nearby</span>
+                  <span class="timeline-time">9:00</span>
+                  <span class="timeline-title">Pay electricity</span>
+                  <span class="timeline-conflict">Open GCash</span>
                 </div>
               </div>
-              <h3>See what's ahead.</h3>
-              <p>Keep track of today, upcoming tasks, and completed reminders. Get warned about nearby schedule conflicts.</p>
+              <h3>Open apps in one tap.</h3>
+              <p>Jump straight from your reminder into GCash, Maya, Messenger, Viber, Shopee, Grab, and 50+ PH apps—only showing apps installed on your phone.</p>
             </div>
           </article>
         </div>
@@ -411,7 +412,7 @@ function resetPreview(event) {
         </div>
         <div class="privacy-copy">
           <h2 id="privacy-title">Your plans are yours.</h2>
-          <p>Katala stores your reminders on your device. Speech recognition, when supported, and reminder parsing happen locally. No sign-up, cloud backend, advertising, or analytics.</p>
+          <p>Katala stores your reminders on your device. Reminder parsing happens locally, and optional Taglish voice uses your phone's built-in Speech Services. No sign-up, cloud backend, advertising, or analytics.</p>
           <a class="button button-light" href="privacy-policy/">Read our privacy policy</a>
         </div>
       </div>
@@ -425,7 +426,7 @@ function resetPreview(event) {
         <ul class="beta-points" aria-label="Beta tester details">
           <li><span aria-hidden="true">✓</span> Free early access via Google Play</li>
           <li><span aria-hidden="true">✓</span> Android 8.0+ (Philippines launch)</li>
-          <li><span aria-hidden="true">✓</span> One invite email — zero spam</li>
+          <li><span aria-hidden="true">✓</span> 10 free active reminders &middot; optional one-time Pro</li>
         </ul>
       </div>
       <BetaSignup />
@@ -453,6 +454,14 @@ function resetPreview(event) {
         <details>
           <summary>Why did I miss a reminder?</summary>
           <p>Check notification and exact-alarm permissions in Android Settings. Some phones also restrict background activity through battery management. Katala includes reliability guidance in its settings.</p>
+        </details>
+        <details>
+          <summary>How do 1-tap PH app actions work?</summary>
+          <p>Mention an app like GCash, Maya, Messenger, Viber, Shopee, or Grab—or pick one manually when creating a reminder—and your alert gets a 1-tap launch button. Katala supports 60 everyday PH apps using Android's fixed package allowlist (never scanning all installed apps), and falls back to your built-in Phone or Messages app if you prefer.</p>
+        </details>
+        <details>
+          <summary>Is Katala free?</summary>
+          <p>Yes. You can keep up to 10 active reminders at a time for free—with Taglish voice, PH paydays, Nag Mode, and 1-tap app actions included. Optional Katala Pro is a one-time purchase (no subscription) for unlimited active reminders.</p>
         </details>
         <details>
           <summary>Where can I get Katala?</summary>

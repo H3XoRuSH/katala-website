@@ -108,7 +108,6 @@
 html { scroll-behavior: smooth; }
 .landing-page {
   --landing-header-size: 5.15rem;
-  --landing-footer-size: 5.25rem;
   --scrollbar-thumb: #507b80;
   --scrollbar-track: var(--canvas);
   scrollbar-width: thin;
@@ -377,7 +376,6 @@ nav a:hover, nav a[aria-current="page"] { color: var(--accent); text-decoration:
 .faq details a { color: var(--accent); overflow-wrap: anywhere; }
 .site-footer { background: var(--footer-bg); border-top: 1px solid var(--line); }
 .footer-inner { padding-block: 1.5rem; }
-.landing-page .footer-inner { min-block-size: var(--landing-footer-size); padding-block: .75rem; }
 .footer-inner p { font-size: .8125rem; }
 .bygab { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: var(--muted); text-decoration: none; transition: color .15s ease; }
 .bygab:hover, .bygab:focus-visible { color: var(--ink); }
@@ -438,97 +436,65 @@ nav a:hover, nav a[aria-current="page"] { color: var(--accent); text-decoration:
   .feature-grid { grid-template-columns: 1fr; }
   .footer-inner { justify-content: center; text-align: center; gap: .65rem 1rem; }
 }
-@media (prefers-reduced-motion: no-preference) and (min-height: 36rem) {
-  html.landing-page {
-    scroll-snap-type: y mandatory;
-  }
-  .landing-page .site-header,
-  .landing-page .demo-section,
-  .landing-page .video-section,
-  .landing-page .features-section,
-  .landing-page .privacy-section,
-  .landing-page .beta-section,
-  .landing-page .support-section {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-    scroll-margin-top: 0;
-  }
-  .landing-page .demo-section,
-  .landing-page .video-section,
-  .landing-page .features-section,
-  .landing-page .privacy-section,
-  .landing-page .beta-section {
-    min-block-size: 100svh;
+@media (min-width: 78rem) {
+  .landing-page .section-rail {
+    position: fixed;
+    inset-inline-end: 1.15rem;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    z-index: 20;
     display: grid;
-    align-content: center;
-    padding-block: clamp(2rem, 5svh, 4.5rem);
+    gap: .4rem;
   }
-  .landing-page .features-section {
-    padding-block: clamp(1.25rem, 3svh, 2.5rem);
+  .landing-page .section-rail-link {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border-radius: 999px;
+    text-decoration: none;
   }
-  .landing-page .support-section {
-    min-block-size: calc(100svh - var(--landing-footer-size) - 1px);
-    align-content: center;
-    padding-block: clamp(1.5rem, 4svh, 3rem);
+  .landing-page .section-rail-dot {
+    inline-size: .45rem;
+    block-size: .45rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--muted) 45%, transparent);
+    transition: transform .25s ease, background-color .25s ease, block-size .25s ease;
   }
-  @media (min-width: 78rem) {
-    .landing-page .section-rail {
-      position: fixed;
-      inset-inline-end: 1.15rem;
-      inset-block-start: 50%;
-      translate: 0 -50%;
-      z-index: 20;
-      display: grid;
-      gap: .4rem;
-    }
-    .landing-page .section-rail-link {
-      position: relative;
-      display: grid;
-      place-items: center;
-      inline-size: 1.75rem;
-      block-size: 1.75rem;
-      border-radius: 999px;
-      text-decoration: none;
-    }
-    .landing-page .section-rail-dot {
-      inline-size: .45rem;
-      block-size: .45rem;
-      border-radius: 999px;
-      background: color-mix(in srgb, var(--muted) 45%, transparent);
-      transition: transform .25s ease, background-color .25s ease, block-size .25s ease;
-    }
-    .landing-page .section-rail-link:hover .section-rail-dot,
-    .landing-page .section-rail-link:focus-visible .section-rail-dot {
-      background: var(--accent);
-      transform: scale(1.2);
-    }
-    .landing-page .section-rail-link[aria-current="location"] .section-rail-dot {
-      block-size: 1.25rem;
-      background: var(--accent);
-    }
-    .landing-page .section-rail-tip {
-      position: absolute;
-      inset-inline-end: calc(100% + .4rem);
-      white-space: nowrap;
-      padding: .25rem .55rem;
-      border-radius: .45rem;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      font-size: .75rem;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      translate: .35rem 0;
-      transition: opacity .18s ease, translate .18s ease;
-    }
-    .landing-page .section-rail-link:hover .section-rail-tip,
-    .landing-page .section-rail-link:focus-visible .section-rail-tip {
-      opacity: 1;
-      translate: 0 0;
-    }
+  .landing-page .section-rail-link:hover .section-rail-dot,
+  .landing-page .section-rail-link:focus-visible .section-rail-dot {
+    background: var(--accent);
+    transform: scale(1.2);
+  }
+  .landing-page .section-rail-link[aria-current="location"] .section-rail-dot {
+    block-size: 1.25rem;
+    background: var(--accent);
+  }
+  .landing-page .section-rail-tip {
+    position: absolute;
+    inset-inline-end: calc(100% + .4rem);
+    white-space: nowrap;
+    padding: .25rem .55rem;
+    border-radius: .45rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: .75rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    translate: .35rem 0;
+    transition: opacity .18s ease, translate .18s ease;
+  }
+  .landing-page .section-rail-link:hover .section-rail-tip,
+  .landing-page .section-rail-link:focus-visible .section-rail-tip {
+    opacity: 1;
+    translate: 0 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .landing-page .section-rail-dot,
+  .landing-page .section-rail-tip { transition: none; }
 }

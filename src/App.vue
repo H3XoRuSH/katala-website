@@ -64,19 +64,6 @@ function selectPhrase(index) {
   startPhraseCycle()
 }
 
-function syncFromSnapTarget(target) {
-  if (!target) return
-
-  if (target.matches('.site-header') || target.id === 'intro') {
-    activeSection.value = 'intro'
-    return
-  }
-
-  if (sections.some(section => section.id === target.id)) {
-    activeSection.value = target.id
-  }
-}
-
 function getScrollBehavior() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
 }
@@ -94,73 +81,52 @@ function jumpToSection(section) {
 }
 
 onMounted(() => {
-  const snapTargets = Array.from(
-    document.querySelectorAll('.site-header, #watch-demo, #how-it-works, #features, #privacy, #beta, #support'),
-  )
+  const sectionTargets = sections
+    .map(section => document.getElementById(section.id))
+    .filter(Boolean)
 
-  const syncCurrentTarget = () => {
-    const closest = snapTargets.reduce((best, target) => {
-      const distance = Math.abs(target.getBoundingClientRect().top)
-      return !best || distance < best.distance ? { target, distance } : best
-    }, null)
+  let scrollSyncRaf = 0
 
-    if (closest) {
-      syncFromSnapTarget(closest.target)
+  const syncCurrentSection = () => {
+    scrollSyncRaf = 0
+    if (window.scrollY <= 32) {
+      activeSection.value = sections[0].id
+      return
     }
-  }
-
-  const rafId = requestAnimationFrame(syncCurrentTarget)
-
-  const handleSnap = (event) => {
-    syncFromSnapTarget(event.snapTargetBlock)
-  }
-
-  const supportsSnapEvents = 'onscrollsnapchange' in document
-  if (supportsSnapEvents) {
-    document.addEventListener('scrollsnapchanging', handleSnap)
-    document.addEventListener('scrollsnapchange', handleSnap)
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter(entry => entry.isIntersecting)
-        .sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top))
-
-      if (visible[0]) {
-        syncFromSnapTarget(visible[0].target)
-      }
-    },
-    {
-      rootMargin: '-18% 0px -58% 0px',
-      threshold: 0,
-    },
-  )
-
-  if (!supportsSnapEvents) {
-    snapTargets.forEach(target => observer.observe(target))
-    cleanupScrollSync = () => {
-      cancelAnimationFrame(rafId)
-      observer.disconnect()
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
+      activeSection.value = sections[sections.length - 1].id
+      return
     }
-  } else {
-    // Also observe for initial hash loads or short viewports where scroll-snap is disabled.
-    const mq = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 36rem)')
-    const syncObserverMode = () => {
-      observer.disconnect()
-      if (!mq.matches) {
-        snapTargets.forEach(target => observer.observe(target))
+
+    const anchorLine = window.innerHeight * 0.35
+    let current = sections[0].id
+    for (const target of sectionTargets) {
+      if (target.getBoundingClientRect().top <= anchorLine) {
+        current = target.id
       }
     }
-    syncObserverMode()
-    mq.addEventListener('change', syncObserverMode)
-    cleanupScrollSync = () => {
-      cancelAnimationFrame(rafId)
-      document.removeEventListener('scrollsnapchanging', handleSnap)
-      document.removeEventListener('scrollsnapchange', handleSnap)
-      mq.removeEventListener('change', syncObserverMode)
-      observer.disconnect()
+    activeSection.value = current
+  }
+
+  const scheduleScrollSync = () => {
+    if (!scrollSyncRaf) {
+      scrollSyncRaf = requestAnimationFrame(syncCurrentSection)
     }
+  }
+
+  scheduleScrollSync()
+
+  const observer = new IntersectionObserver(scheduleScrollSync, {
+    rootMargin: '-25% 0px -55% 0px',
+    threshold: 0,
+  })
+  sectionTargets.forEach(target => observer.observe(target))
+  window.addEventListener('scroll', scheduleScrollSync, { passive: true })
+
+  cleanupScrollSync = () => {
+    if (scrollSyncRaf) cancelAnimationFrame(scrollSyncRaf)
+    window.removeEventListener('scroll', scheduleScrollSync)
+    observer.disconnect()
   }
 
   const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)')

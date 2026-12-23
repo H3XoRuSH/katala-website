@@ -7,6 +7,7 @@ import BetaSignup from './components/BetaSignup.vue'
 import logo from '../assets/katala-icon.png'
 import homeScreenshot from '../assets/app-home.png'
 import previewScreenshot from '../assets/app-preview.png'
+import widgetScreenshot from '../assets/app-widget.png'
 
 const demoVideo = `${import.meta.env.BASE_URL}demo/katala-demo.mp4`
 const demoPoster = `${import.meta.env.BASE_URL}demo/katala-demo-poster.jpg`
@@ -282,7 +283,7 @@ function resetPreview(event) {
           <source :src="demoVideo" type="video/mp4">
           Your browser does not support video playback.
         </video>
-        <figcaption>12-second walkthrough &middot; Android screenshots with on-screen instructions</figcaption>
+        <figcaption>16-second walkthrough &middot; Android screenshots with on-screen instructions</figcaption>
       </figure>
     </section>
 
@@ -291,7 +292,7 @@ function resetPreview(event) {
         <h2 id="demo-title">Try Katala<br>yourself.</h2>
         <p>Type a reminder in English or Taglish. Katala works out what you need to do and when.</p>
         <p class="demo-privacy">Try Katala’s reminder parser online. Save up to five sample reminders in this demo.</p>
-        <a class="text-link demo-watch-link" href="#watch-demo">Watch the 12-second walkthrough</a>
+        <a class="text-link demo-watch-link" href="#watch-demo">Watch the 16-second walkthrough</a>
       </div>
       <ReminderDemo />
     </section>
@@ -303,12 +304,8 @@ function resetPreview(event) {
           <p>From a quick errand to the important things you can't afford to forget.</p>
         </div>
         <div class="feature-grid" :data-motion="featuresInView ? 'running' : 'paused'">
-          <article class="feature-card feature-large">
+          <article class="feature-card feature-speak">
             <div class="feature-card-surface">
-              <div class="feature-large-copy">
-                <h3>Speak naturally.</h3>
-                <p>“Bayad ng kuryente tuwing 15 at 30” feels as natural as “Remind me tomorrow.” Katala understands everyday English, Taglish slang, and PH payday schedules.</p>
-              </div>
               <div class="phrase-showcase">
                 <div class="phrase-strip" role="group" aria-label="Sample Taglish and English time phrases">
                   <button
@@ -334,6 +331,8 @@ function resetPreview(event) {
                   </Transition>
                 </div>
               </div>
+              <h3>Speak naturally.</h3>
+              <p>“Bayad ng kuryente tuwing 15 at 30” works just like “Remind me tomorrow.” Understands English, Taglish slang, and PH paydays.</p>
             </div>
           </article>
           <article class="feature-card">
@@ -396,6 +395,27 @@ function resetPreview(event) {
               </div>
               <h3>Open apps in one tap.</h3>
               <p>Jump straight from your reminder into GCash, Maya, Messenger, Viber, Shopee, Grab, and 50+ PH apps—only showing apps installed on your phone.</p>
+            </div>
+          </article>
+          <article class="feature-card feature-large feature-widgets">
+            <div class="feature-card-surface">
+              <div class="feature-widgets-copy">
+                <h3>Right on your home screen.</h3>
+                <p>Pin the Reminders list or compact Quick Bar to check off tasks and tap the mic for floating Taglish voice capture.</p>
+                <ul class="widget-tags" aria-label="Android home screen widget options">
+                  <li>4&times;2 Reminders</li>
+                  <li>4&times;1 Quick Bar</li>
+                  <li>Floating voice</li>
+                </ul>
+              </div>
+              <img
+                class="widget-preview"
+                :src="widgetScreenshot"
+                alt="Katala Android home screen widgets showing the 4x2 Reminders list and 4x1 Quick Bar with 1-tap voice capture"
+                width="1008"
+                height="1008"
+                loading="lazy"
+              >
             </div>
           </article>
         </div>

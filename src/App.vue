@@ -5,6 +5,7 @@ import SiteFooter from './components/SiteFooter.vue'
 import ReminderDemo from './components/ReminderDemo.vue'
 import BetaSignup from './components/BetaSignup.vue'
 import WidgetShowcase from './components/WidgetShowcase.vue'
+import FaqAccordion from './components/FaqAccordion.vue'
 import logo from '../assets/katala-icon.png'
 import homeScreenshot from '../assets/app-home.png'
 import previewScreenshot from '../assets/app-preview.png'
@@ -31,6 +32,42 @@ const phraseExamples = [
 ]
 
 const routineDays = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
+
+const faqItems = [
+  {
+    question: 'Does Katala need an internet connection?',
+    answer:
+      "No. Reminders, Taglish text parsing, exact alarms, and storage all work completely offline with zero Katala servers. Taglish voice dictation uses your device's built-in Speech Services when online and automatically falls back to offline English voice or typing when you have no signal.",
+  },
+  {
+    question: 'Can I speak in Taglish?',
+    answer:
+      "Yes. Katala parses everyday English and Taglish expressions locally on your phone, and uses Android's built-in Speech Services for mixed Taglish voice dictation when online. Without signal, you can type in Taglish or speak in English.",
+  },
+  {
+    question: 'Where are my reminders stored?',
+    answer:
+      'Reminders and app preferences are stored locally on your device. Android cloud backup is disabled. Clearing app storage or uninstalling Katala removes your stored reminders.',
+  },
+  {
+    question: 'Why did I miss a reminder?',
+    answer:
+      'Check notification and exact-alarm permissions in Android Settings. Some phones also restrict background activity through battery management. Katala includes reliability guidance in its settings.',
+  },
+  {
+    question: 'How do 1-tap PH app actions work?',
+    answer:
+      "Mention an app like GCash, Maya, Messenger, Viber, Shopee, or Grab—or pick one manually when creating a reminder—and your alert gets a 1-tap launch button. Katala supports 60 everyday PH apps using Android's fixed package allowlist (never scanning all installed apps), and falls back to your built-in Phone or Messages app if you prefer.",
+  },
+  {
+    question: 'Is Katala free?',
+    answer:
+      'Yes. You can keep up to 10 active reminders at a time for free—with Taglish voice, PH paydays, Nag Mode, and 1-tap app actions included. Optional Katala Pro is a one-time purchase (no subscription) for unlimited active reminders.',
+  },
+  {
+    question: 'Where can I get Katala?',
+  },
+]
 
 const activeSection = ref('intro')
 const featuresSection = ref(null)
@@ -422,36 +459,15 @@ function resetPreview(event) {
           <a class="text-link" :href="BETA_FEEDBACK_FORM_URL" target="_blank" rel="noopener noreferrer">Send beta feedback</a>
         </div>
       </div>
-      <div class="faq">
-        <details>
-          <summary>Does Katala need an internet connection?</summary>
-          <p>No. Reminders, Taglish text parsing, exact alarms, and storage all work completely offline with zero Katala servers. Taglish voice dictation uses your device's built-in Speech Services when online and automatically falls back to offline English voice or typing when you have no signal.</p>
-        </details>
-        <details>
-          <summary>Can I speak in Taglish?</summary>
-          <p>Yes. Katala parses everyday English and Taglish expressions locally on your phone, and uses Android's built-in Speech Services for mixed Taglish voice dictation when online. Without signal, you can type in Taglish or speak in English.</p>
-        </details>
-        <details>
-          <summary>Where are my reminders stored?</summary>
-          <p>Reminders and app preferences are stored locally on your device. Android cloud backup is disabled. Clearing app storage or uninstalling Katala removes your stored reminders.</p>
-        </details>
-        <details>
-          <summary>Why did I miss a reminder?</summary>
-          <p>Check notification and exact-alarm permissions in Android Settings. Some phones also restrict background activity through battery management. Katala includes reliability guidance in its settings.</p>
-        </details>
-        <details>
-          <summary>How do 1-tap PH app actions work?</summary>
-          <p>Mention an app like GCash, Maya, Messenger, Viber, Shopee, or Grab—or pick one manually when creating a reminder—and your alert gets a 1-tap launch button. Katala supports 60 everyday PH apps using Android's fixed package allowlist (never scanning all installed apps), and falls back to your built-in Phone or Messages app if you prefer.</p>
-        </details>
-        <details>
-          <summary>Is Katala free?</summary>
-          <p>Yes. You can keep up to 10 active reminders at a time for free—with Taglish voice, PH paydays, Nag Mode, and 1-tap app actions included. Optional Katala Pro is a one-time purchase (no subscription) for unlimited active reminders.</p>
-        </details>
-        <details>
-          <summary>Where can I get Katala?</summary>
-          <p>Katala is currently in internal testing on Android, with our Google Play closed beta targeted for 2027. <a href="#beta">Pre-register for the Android beta</a> for early access, or email <a href="mailto:info-katala@bygab.dev">info-katala@bygab.dev</a>.</p>
-        </details>
-      </div>
+      <FaqAccordion :items="faqItems" :default-open="-1">
+        <template #answer-6>
+          <p>
+            Katala is currently in internal testing on Android, with our Google Play closed beta targeted for 2027.
+            <a href="#beta">Pre-register for the Android beta</a> for early access, or email
+            <a href="mailto:info-katala@bygab.dev">info-katala@bygab.dev</a>.
+          </p>
+        </template>
+      </FaqAccordion>
     </section>
 
   </main>

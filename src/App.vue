@@ -8,6 +8,7 @@ import WidgetShowcase from './components/WidgetShowcase.vue'
 import logo from '../assets/katala-icon.png'
 import homeScreenshot from '../assets/app-home.png'
 import previewScreenshot from '../assets/app-preview.png'
+import { BETA_FEEDBACK_FORM_URL } from './links.js'
 
 const demoVideo = `${import.meta.env.BASE_URL}demo/katala-demo.mp4`
 const demoPoster = `${import.meta.env.BASE_URL}demo/katala-demo-poster.jpg`
@@ -407,6 +408,7 @@ function resetPreview(event) {
           <li><span aria-hidden="true">✓</span> Android 8.0+ (Philippines launch)</li>
           <li><span aria-hidden="true">✓</span> 10 free active reminders &middot; optional one-time Pro</li>
         </ul>
+        <a class="text-link beta-feedback-link" :href="BETA_FEEDBACK_FORM_URL" target="_blank" rel="noopener noreferrer">Already testing Katala? Send feedback</a>
       </div>
       <BetaSignup />
     </section>
@@ -415,7 +417,10 @@ function resetPreview(event) {
       <div class="section-copy">
         <h2 id="support-title">Frequently asked<br>questions.</h2>
         <p>Need a hand with Katala? Reach out and we'll help.</p>
-        <a class="text-link" href="mailto:info-katala@bygab.dev">info-katala@bygab.dev</a>
+        <div class="support-links">
+          <a class="text-link" href="mailto:info-katala@bygab.dev">info-katala@bygab.dev</a>
+          <a class="text-link" :href="BETA_FEEDBACK_FORM_URL" target="_blank" rel="noopener noreferrer">Send beta feedback</a>
+        </div>
       </div>
       <div class="faq">
         <details>
